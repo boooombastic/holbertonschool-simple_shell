@@ -1,0 +1,21 @@
+.TH HSH 1 "December 2026" "1.0" "Simple Shell Manual"
+.SH NAME
+hsh \- simple UNIX command-line interpreter
+.SH SYNOPSIS
+.B ./hsh
+.SH DESCRIPTION
+.B hsh
+is a custom UNIX command-line interpreter that reads commands from standard input, searches for executables in the
+.B PATH
+environment variable, and executes them in child processes.
+.SH BUILT-INS
+.TP
+.B exit \fR[\fIstatus\fR]
+Terminates the shell with an optional exit status.
+.TP
+.B env
+Prints the current environment variables to standard output.
+.SH AUTHORS
+See the
+.I AUTHORS
+file in the repository root for full details.
