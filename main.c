@@ -1,6 +1,30 @@
 #include "shell.h"
 
 /**
+ * trim_spaces - Trims leading and trailing whitespace from a string
+ * @str: Input string
+ *
+ * Return: Pointer to the trimmed string
+ */
+char *trim_spaces(char *str)
+{
+	size_t len;
+
+	while (*str == ' ' || *str == '\t' || *str == '\r')
+		str++;
+
+	len = strlen(str);
+	while (len > 0 && (str[len - 1] == ' ' ||
+		str[len - 1] == '\t' || str[len - 1] == '\r'))
+	{
+		str[len - 1] = '\0';
+		len--;
+	}
+
+	return (str);
+}
+
+/**
  * main - Entry point for simple shell 0.1
  * @argc: Argument count
  * @argv: Argument vector
@@ -10,7 +34,7 @@
 int main(int argc, char **argv)
 {
 	char *line = NULL, *cmd;
-	size_t len = 0, clen;
+	size_t len = 0;
 	ssize_t nread;
 	int status = 0;
 
@@ -32,18 +56,7 @@ int main(int argc, char **argv)
 		if (nread > 0 && line[nread - 1] == '\n')
 			line[nread - 1] = '\0';
 
-		cmd = line;
-		while (*cmd == ' ' || *cmd == '\t' || *cmd == '\r')
-			cmd++;
-
-		clen = strlen(cmd);
-		while (clen > 0 && (cmd[clen - 1] == ' ' ||
-			cmd[clen - 1] == '\t' || cmd[clen - 1] == '\r'))
-		{
-			cmd[clen - 1] = '\0';
-			clen--;
-		}
-
+		cmd = trim_spaces(line);
 		if (*cmd == '\0')
 			continue;
 
