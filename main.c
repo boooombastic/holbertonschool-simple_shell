@@ -25,7 +25,25 @@ char *trim_spaces(char *str)
 }
 
 /**
- * main - Entry point for simple shell 0.4
+ * print_env - Prints the current environment variables
+ */
+static void print_env(void)
+{
+	int i = 0;
+
+	if (!environ)
+		return;
+
+	while (environ[i])
+	{
+		write(STDOUT_FILENO, environ[i], strlen(environ[i]));
+		write(STDOUT_FILENO, "\n", 1);
+		i++;
+	}
+}
+
+/**
+ * main - Entry point for simple shell 1.0
  * @argc: Argument count
  * @argv: Argument vector
  *
@@ -43,7 +61,6 @@ int main(int argc, char **argv)
 	{
 		if (isatty(STDIN_FILENO))
 			write(STDOUT_FILENO, "#cisfun$ ", 9);
-
 		nread = getline(&line, &len, stdin);
 		if (nread == -1)
 		{
@@ -53,13 +70,17 @@ int main(int argc, char **argv)
 		}
 		if (nread > 0 && line[nread - 1] == '\n')
 			line[nread - 1] = '\0';
-
 		cmd = trim_spaces(line);
 		if (*cmd == '\0')
 			continue;
 		if (strcmp(cmd, "exit") == 0)
 			break;
-
+		if (strcmp(cmd, "env") == 0)
+		{
+			print_env();
+			status = 0;
+			continue;
+		}
 		status = execute_command(cmd, argv[0]);
 	}
 	free(line);
