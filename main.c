@@ -25,7 +25,7 @@ char *trim_spaces(char *str)
 }
 
 /**
- * main - Entry point for simple shell 0.1
+ * main - Entry point for simple shell 0.4
  * @argc: Argument count
  * @argv: Argument vector
  *
@@ -39,7 +39,6 @@ int main(int argc, char **argv)
 	int status = 0;
 
 	(void)argc;
-
 	while (1)
 	{
 		if (isatty(STDIN_FILENO))
@@ -52,17 +51,17 @@ int main(int argc, char **argv)
 				write(STDOUT_FILENO, "\n", 1);
 			break;
 		}
-
 		if (nread > 0 && line[nread - 1] == '\n')
 			line[nread - 1] = '\0';
 
 		cmd = trim_spaces(line);
 		if (*cmd == '\0')
 			continue;
+		if (strcmp(cmd, "exit") == 0)
+			break;
 
 		status = execute_command(cmd, argv[0]);
 	}
-
 	free(line);
 	return (status);
 }
