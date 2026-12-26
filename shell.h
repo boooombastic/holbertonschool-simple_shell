@@ -3,13 +3,16 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <unistd.h>
 #include <string.h>
+#include <unistd.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <sys/stat.h>
 
 extern char **environ;
 
-int execute_command(char *line, char *prog_name);
+char *trim_spaces(char *str);
+char *find_in_path(char *cmd);
+int execute_command(char *cmd, char *prog_name);
 
-#endif /* SHELL_H */
+#endif
